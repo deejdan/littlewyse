@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Littlewyse brand guidelines for print, products, packaging, communications and digital experiences.">
+  <title>Littlewyse Brand Guidelines</title>
+  <link rel="stylesheet" href="../tokens/brand.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guidelines</a>
+  <nav aria-label="Guide sections" class="site-nav">
+    <a class="nav-brand" href="#overview">Littlewyse <span>Brand guide</span></a>
+    <div class="nav-links">
+      <a href="#palette">Color</a>
+      <a href="#visual-identity">Visual identity</a>
+      <a href="#type-and-voice">Type &amp; voice</a>
+      <a href="#applications">Applications</a>
+      <a href="#review">Review</a>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <section class="sheet cover" id="overview" aria-labelledby="cover-title">
+      <header class="sheet-top"><span>Littlewyse</span><span>Brand guidelines / v1.0</span></header>
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="eyebrow">Wonder Bridge</p>
+          <h1 id="cover-title">Littlewyse<br>Brand guidelines</h1>
+          <p class="tagline">Nurture the wonder.</p>
+          <p class="deck">Littlewyse is a childhood enrichment company. We make joyful experiences that invite children and caregivers to discover together.</p>
+        </div>
+        <figure class="cover-figure">
+          <div class="board-crop hero-crop">
+            <img src="../references/wonder-bridge-brand-board.png" alt="Wonder Bridge concept board showing illustrated Littlewyse books, pencils, packaging, and a play space.">
+          </div>
+          <figcaption><a href="../references/wonder-bridge-brand-board.png">Founder-supplied Wonder Bridge board</a></figcaption>
+        </figure>
+      </div>
+      <div class="principles" aria-label="Design principles">
+        <div><h2>Invite discovery</h2><p>Give the child one interesting thing to look at, try, or ask about.</p></div>
+        <div><h2>Make room for play</h2><p>Use color to guide attention. Keep reading, writing, and drawing space calm.</p></div>
+        <div><h2>Help families join in</h2><p>Offer caregivers one clear action they can try in an ordinary moment.</p></div>
+      </div>
+      <footer class="sheet-foot"><span>Company-wide guidance · 29 November 2026</span><span>01 / 06</span></footer>
+    </section>
+
+    <section class="sheet" id="palette" aria-labelledby="palette-title">
+      <header class="sheet-top"><span>Littlewyse / Brand guidelines</span><span>Foundations</span></header>
+      <div class="section-head">
+        <p class="eyebrow">Approved palette</p>
+        <h2 id="palette-title">Curious &amp; Joyful</h2>
+        <p>Choose one dominant surface, anchor the hierarchy with Wonder Blue, and spend bright accents where they help express the idea.</p>
+      </div>
+      <div class="palette-grid">
+        <article class="swatch" data-token="brand-wonder-blue" style="--chip: var(--lw-brand-wonder-blue)">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <h3>Wonder Blue</h3>
+          <p>Brand anchor, headlines, links, and primary actions.</p>
+          <div class="values"><code data-hex></code><span data-rgb></span><button type="button" data-copy hidden>Copy</button></div>
+        </article>
+        <article class="swatch" data-token="brand-sunshine" style="--chip: var(--lw-brand-sunshine)">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <h3>Sunshine</h3>
+          <p>Feature fields, invitations, and moments of discovery.</p>
+          <div class="values"><code data-hex></code><span data-rgb></span><button type="button" data-copy hidden>Copy</button></div>
+        </article>
+        <article class="swatch" data-token="brand-papaya" style="--chip: var(--lw-brand-papaya)">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <h3>Papaya</h3>
+          <p>Warm accents, illustration details, and short highlights.</p>
+          <div class="values"><code data-hex></code><span data-rgb></span><button type="button" data-copy hidden>Copy</button></div>
+        </article>
+        <article class="swatch" data-token="brand-fresh-mint" style="--chip: var(--lw-brand-fresh-mint)">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <h3>Fresh Mint</h3>
+          <p>Supporting fields, nature details, and quiet secondary moments.</p>
+          <div class="values"><code data-hex></code><span data-rgb></span><button type="button" data-copy hidden>Copy</button></div>
+        </article>
+        <article class="swatch" data-token="brand-vanilla" style="--chip: var(--lw-brand-vanilla)">
+          <div class="swatch-chip" aria-hidden="true"></div>
+          <h3>Vanilla</h3>
+          <p>Warm base for brand communications and light illustration fills.</p>
+          <div class="values"><code data-hex></code><span data-rgb></span><button type="button" data-copy hidden>Copy</button></div>
+        </article>
+      </div>
+      <p class="copy-feedback" id="copy-feedback" role="status"></p>
+      <noscript><p>Exact hex and RGB sources are available in the <a href="../tokens/brand.tokens.json">color token file</a>.</p></noscript>
+      <div class="palette-notes">
+        <div>
+          <h3>Use these screen pairings</h3>
+          <div class="pair-grid">
+            <div class="pair" data-fg="brand-wonder-blue" data-bg="brand-vanilla"><span>Blue on Vanilla</span><b data-ratio></b></div>
+            <div class="pair" data-fg="neutral-white" data-bg="brand-wonder-blue"><span>White on Blue</span><b data-ratio></b></div>
+            <div class="pair" data-fg="neutral-ink" data-bg="brand-sunshine"><span>Ink on Sunshine</span><b data-ratio></b></div>
+            <div class="pair" data-fg="neutral-ink" data-bg="brand-papaya"><span>Ink on Papaya</span><b data-ratio></b></div>
+            <div class="pair" data-fg="neutral-ink" data-bg="brand-fresh-mint"><span>Ink on Mint</span><b data-ratio></b></div>
+            <div class="pair" data-fg="neutral-ink" data-bg="neutral-white"><span>Ink on White</span><b data-ratio></b></div>
+          </div>
+        </div>
+        <div class="color-rules">
+          <h3>Text, actions, and signals</h3>
+          <p><strong>Ink</strong> <code data-value="neutral-ink"></code> and <strong>White</strong> <code data-value="neutral-white"></code> are utility neutrals. Use Ink for reading and White for work areas and reversed blue actions.</p>
+          <p>Use a label or icon for meaning. Place small text in Ink on accents and keep focus visible against the adjacent surface.</p>
+          <p><a href="../tokens/brand.tokens.json">Canonical color tokens</a></p>
+        </div>
+      </div>
+      <footer class="sheet-foot"><span>Source · Approved sRGB palette, LW-0004</span><span>02 / 06</span></footer>
+    </section>
+
+    <section class="sheet" id="visual-identity" aria-labelledby="visual-title">
+      <header class="sheet-top"><span>Littlewyse / Brand guidelines</span><span>Visual identity</span></header>
+      <div class="section-head">
+        <p class="eyebrow">Wonder Bridge reference</p>
+        <h2 id="visual-title">The mark and its world</h2>
+        <p>Use the visual language to invite exploration and keep the activity in view.</p>
+      </div>
+      <div class="identity-grid">
+        <div class="reference-panel">
+          <figure>
+            <div class="board-crop mark-crop">
+              <img src="../references/wonder-bridge-brand-board.png" alt="The reference mark pairs a sunshine disc and three rays with a papaya arch above a lowercase blue Littlewyse wordmark.">
+            </div>
+            <figcaption>Founder-supplied identity reference</figcaption>
+          </figure>
+          <figure>
+            <div class="board-crop variants-crop">
+              <img src="../references/wonder-bridge-brand-board.png" alt="Three reference variants: stacked mark and wordmark, horizontal lockup, and a white symbol on a blue rounded-square icon.">
+            </div>
+          </figure>
+        </div>
+        <div class="identity-notes">
+          <div class="note">
+            <h3>Give each lockup a job</h3>
+            <p>Use the stacked lockup for covers, packs, and signage. Use the horizontal lockup in shallow spaces and the symbol alone where the name is clear.</p>
+            <p>Start with one sun-disc diameter of clear space. Preserve proportions, colors, and ray placement. Check legibility at final size.</p>
+          </div>
+          <div class="note">
+            <h3>Build a quiet visual rhythm</h3>
+            <p>Use one main motif, such as a rounded arch, cloud edge, sprout, or short burst. Keep patterns at edges or on secondary fields, clear of text and drawing space.</p>
+          </div>
+          <div class="note" id="illustration-direction">
+            <h3>Illustration direction</h3>
+            <p><strong>Brand requirements.</strong> Use the approved palette for brand colors and preserve the recognizable traits of established cast members. Keep the action readable at the intended size.</p>
+            <p><strong>Creative freedom.</strong> Invent characters, animals, settings, and objects. Choose viewpoint, composition, lighting, material colors, and detail to serve the story. Use broad silhouettes and clear gestures as starting points. Give coloring and tracing art open interiors.</p>
+          </div>
+          <aside class="note status-note">
+            <h3>Asset status</h3>
+            <p>Use the raster board for internal review. Request a verified master for production. Vector masters, monochrome and reversed versions, and minimum-size proofs are pending.</p>
+          </aside>
+        </div>
+      </div>
+      <footer class="sheet-foot"><span>Logo and illustration guidance · Working reference</span><span>03 / 06</span></footer>
+    </section>
+
+    <section class="sheet" id="type-and-voice" aria-labelledby="type-title">
+      <header class="sheet-top"><span>Littlewyse / Brand guidelines</span><span>Typography &amp; voice</span></header>
+      <div class="section-head">
+        <p class="eyebrow">Working typography and writing guidance</p>
+        <h2 id="type-title">Warm, clear, and curious</h2>
+        <p>Write the way a thoughtful caregiver might invite a child to play. Use specific words and give each instruction a single next step.</p>
+      </div>
+      <div class="expression-grid">
+        <div class="type-panel">
+          <p class="eyebrow">Display specimen</p>
+          <p class="type-sample">What do you<br>notice?</p>
+          <p class="bilingual" lang="fil">Anong napapansin mo?</p>
+          <div class="type-detail">
+            <p><strong>Headings.</strong> Rubik Bold is a working display choice. Set headlines in sentence case and break lines by meaning.</p>
+            <p><strong>Reading.</strong> Noto Sans Regular or Bold for body, instructions, labels, and pricing. Keep body line height near 1.5 on screens. Proof prices such as ₱150.</p>
+            <p><strong>Learning letterforms.</strong> Review tracing and handwriting models with an educator for the intended age and setting.</p>
+          </div>
+        </div>
+        <div>
+          <div class="voice-grid">
+            <article class="voice-example"><h3>Child activity</h3><p>“Draw one thing you noticed.”</p></article>
+            <article class="voice-example"><h3>Caregiver note</h3><p>“Ask your child to show you what they found. Give them time to answer.”</p></article>
+            <article class="voice-example"><h3>Packaging and social</h3><p>“Find, draw, and share little discoveries together.”</p></article>
+            <article class="voice-example"><h3>Partner brief</h3><p>“Please review the prompt and tell us where a caregiver may need more context.”</p></article>
+          </div>
+          <div class="voice-guidance">
+            <p>Use <strong>Littlewyse</strong> in prose and keep the tagline <strong>Nurture the wonder.</strong> as written. Use it on brand-led surfaces with room to breathe.</p>
+            <p>Match English, Filipino, or Taglish to the audience and have a fluent reader check the copy. Describe what families can do. A promise such as “Improves focus in a week” needs product-specific evidence and approval, as do age and endorsement claims.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="sheet-foot"><span>Typesetting choices are working defaults</span><span>04 / 06</span></footer>
+    </section>
+
+    <section class="sheet" id="applications" aria-labelledby="applications-title">
+      <header class="sheet-top"><span>Littlewyse / Brand guidelines</span><span>Application patterns</span></header>
+      <div class="section-head">
+        <p class="eyebrow">Across materials</p>
+        <h2 id="applications-title">One identity, different jobs</h2>
+        <p>Let the medium decide how much color, pattern, and illustration the reader needs.</p>
+      </div>
+      <div class="showcase" aria-label="Sample applications">
+        <figure>
+          <div class="specimen spec-cover">
+            <span class="spec-context">Activity book</span><strong>Look<br>closer.</strong><i class="arc" aria-hidden="true"></i>
+          </div>
+          <figcaption>Cover · Vanilla, blue title, bright edge</figcaption>
+        </figure>
+        <figure>
+          <div class="specimen spec-activity">
+            <span class="spec-context">Look and draw</span><strong>What do you see?</strong><span>Draw one thing you noticed.</span><i class="drawing-space" aria-hidden="true"></i>
+          </div>
+          <figcaption>Interior · Ink, white, room to respond</figcaption>
+        </figure>
+        <figure>
+          <div class="specimen spec-web">
+            <span class="spec-context">A small discovery</span><strong>Play starts<br>with a question.</strong><span class="sample-action">See a play idea</span><i class="arc" aria-hidden="true"></i>
+          </div>
+          <figcaption>Web · Blue action, Sunshine feature</figcaption>
+        </figure>
+      </div>
+      <div class="application-rules">
+        <article><h3>Books and activity sheets</h3><p>Give covers one legible title and one focal scene. Inside, put the prompt before the art and keep room for hands and pencils.</p></article>
+        <article><h3>Packaging, kits, and cards</h3><p>Make the pack contents and first play step easy to find. Proof panel folds, inserts and card edges. Keep the mark clear of seams.</p></article>
+        <article><h3>Caregiver and partner materials</h3><p>Lead with the purpose, then the one thing to do or review. Use quiet surfaces, dark text, and one accent for sections.</p></article>
+        <article><h3>Web, email, and social</h3><p>Use one primary blue action per region. Keep small copy on accessible pairs and check mobile crops, alt text and visible focus.</p></article>
+        <article><h3>Merch, displays, and signage</h3><p>Let scale do the work. Use a clean background, establish viewing distance, and proof detail, substrate, and available inks.</p></article>
+        <article><h3>Presentations and documents</h3><p>Keep titles steady and content margins generous. Use pattern or an accent on opening and transition pages. Label charts directly.</p></article>
+      </div>
+      <footer class="sheet-foot"><span>Illustrative examples · Apply to the real format and audience</span><span>05 / 06</span></footer>
+    </section>
+
+    <section class="sheet" id="review" aria-labelledby="review-title">
+      <header class="sheet-top"><span>Littlewyse / Brand guidelines</span><span>Governance</span></header>
+      <div class="section-head">
+        <p class="eyebrow">Production review</p>
+        <h2 id="review-title">Before a piece goes out</h2>
+        <p>Check the artwork at the size, in the setting, and on the material the audience will actually use.</p>
+      </div>
+      <div class="review-grid">
+        <article>
+          <h3>Screen and documents</h3>
+          <ul>
+            <li>Check at least 4.5:1 contrast for regular text and 3:1 for large text and required UI boundaries or graphics.</li>
+            <li>Check mobile wrapping, zoom, keyboard order, focus, alt text, and readable labels. Pair semantic color with a text or shape cue.</li>
+            <li>Verify that buttons, readable copy, and focus indicators use the appropriate accessible color for their actual background.</li>
+          </ul>
+          <p class="source-links"><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Text contrast</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">Non-text contrast</a></p>
+        </article>
+        <article>
+          <h3>Print and objects</h3>
+          <ul>
+            <li>Ask for the correct output profile and establish stock, finishes, panel folds, margins, and bleed with the printer.</li>
+            <li>Proof saturated blue and accents, small lettering, fine lines, and paper color. Inspect writing areas and a grayscale copy when relevant.</li>
+            <li>Keep the digital sRGB originals. Record job-specific print values and decisions with the physical proof.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Assets and approval</h3>
+          <ul>
+            <li>Record the output's audience and format, token source, mark master and asset origins.</li>
+            <li>Check permissions, attribution, exact font builds, and picture consent. Confirm language, ages, and claims where required.</li>
+            <li>Put experiments in exploration and route significant identity changes and external publication to the founder.</li>
+          </ul>
+          <p class="source-links"><a href="../../foundation/constitution.md#reserved-decisions">Reserved decisions</a> · <a href="../../foundation/decisions/README.md">Decision process</a></p>
+        </article>
+      </div>
+      <div class="source-panel">
+        <div><h3>Approved</h3><p>The five Curious &amp; Joyful sRGB colors are the company-wide brand palette.</p><a href="../../foundation/decisions/0004-adopt-curious-and-joyful-palette.md">Founder decision LW-0004</a></div>
+        <div><h3>Working guidance</h3><p>Semantic color roles, composition, typography and voice examples guide current work. Parts with individual approval needs include logo masters, final type, artwork and job-specific print specs.</p><a href="../README.md">Brand source and status</a></div>
+        <div><h3>For people and agents</h3><p>Use this guide for application rules. Pull values from the JSON. Import the generated CSS in screen work.</p><a href="../tokens/README.md">Token ownership and usage</a></div>
+      </div>
+      <footer class="sheet-foot"><span>Littlewyse · Nurture the wonder.</span><span>06 / 06</span></footer>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Littlewyse | Three creative directions</title>
+<style>
+  :root {
+    color: #25232e;
+    background: #e9e5df;
+    font-family: "Noto Sans", system-ui, sans-serif;
+    font-size: 16px;
+    font-synthesis: none;
+  }
+
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, h4, p, figure { margin: 0; }
+  svg { display: block; }
+  .definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .a {
+    --ink: #221943;
+    --anchor: #4a35ce;
+    --accent: #ffb630;
+    --counter: #ff784e;
+    --paper: #fff8e9;
+    --soft: #edebff;
+    --field: #e2ddfd;
+    --display: Rubik, "Trebuchet MS", sans-serif;
+  }
+  .b {
+    --ink: #581b39;
+    --anchor: #e84033;
+    --accent: #ffcc46;
+    --counter: #f598ad;
+    --paper: #fff4e5;
+    --soft: #ffdfd9;
+    --field: #f7d7cb;
+    --display: "Noto Serif", Georgia, serif;
+  }
+  .c {
+    --ink: #132b36;
+    --anchor: #174dc7;
+    --accent: #d5ec47;
+    --counter: #58d8be;
+    --paper: #f7fbf2;
+    --soft: #e3f6f0;
+    --field: #dbe8e8;
+    --display: "Noto Sans", system-ui, sans-serif;
+  }
+
+  .page {
+    width: min(100%, 1344px);
+    margin: 24px auto;
+    min-height: 864px;
+    padding: 44px 58px 33px;
+    background: var(--paper, #fbf7ef);
+    display: flex;
+    flex-direction: column;
+  }
+  .mast, .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 12px;
+    letter-spacing: .105em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .mast { border-bottom: 1px solid #c9c1b9; padding-bottom: 14px; }
+  .footer { padding-top: 18px; margin-top: auto; }
+  .status { text-align: right; }
+  .intro-header {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    align-items: end;
+    gap: 56px;
+    margin: 42px 0 35px;
+  }
+  .intro h1 {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: clamp(55px, 7.4vw, 104px);
+    font-weight: 700;
+    letter-spacing: -.078em;
+    line-height: 1;
+  }
+  .intro-header p { margin-bottom: 5px; max-width: 395px; font-size: 18px; line-height: 1.55; }
+  .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+  .option { color: var(--ink); }
+  .option-art { height: 231px; width: 100%; overflow: hidden; }
+  .option-art svg { width: 100%; height: 100%; }
+  .option.a .option-art { background: var(--anchor); border-radius: 78px 0 34px 0; }
+  .option.b .option-art { background: var(--counter); border-radius: 48% 48% 2px 2px / 12% 12% 2px 2px; }
+  .option.c .option-art { background: var(--anchor); }
+  .option h2 { font: 700 32px/1.12 var(--display); letter-spacing: -.047em; margin: 19px 0 7px; }
+  .option.c h2 { letter-spacing: -.06em; }
+  .option p { font-size: 15px; line-height: 1.5; max-width: 345px; }
+  .option .label { margin-top: 15px; font-size: 10px; }
+  .recommendation {
+    border-top: 1px solid #c9c1b9;
+    margin-top: 33px;
+    padding-top: 19px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .recommendation h2 { font: 700 19px/1.3 "Noto Serif", Georgia, serif; }
+  .recommendation p { font-size: 14px; line-height: 1.5; }
+  .intro .footer { padding-top: 22px; }
+
+  .board { color: var(--ink); }
+  .board-heading { margin: 24px 0 25px; }
+  .label { font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+  .board h2 {
+    font: 700 clamp(48px, 6vw, 81px)/1.05 var(--display);
+    letter-spacing: -.061em;
+    margin: 4px 0 8px;
+  }
+  .board-heading p:last-child { font-size: 16px; line-height: 1.5; }
+  .applications { display: grid; grid-template-columns: 1.09fr 1fr; gap: 18px; }
+  .physical {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 27px 27px 22px;
+    background: var(--field);
+    min-width: 0;
+    align-items: end;
+  }
+  figure { min-width: 0; }
+  figcaption { margin-top: 10px; font-size: 11px; line-height: 1.4; font-weight: 700; }
+  .piece {
+    width: 100%;
+    aspect-ratio: .79;
+    position: relative;
+    box-shadow: 3px 6px 1px #23233322, 8px 13px 23px #23233325;
+    overflow: hidden;
+  }
+  .piece h3, .web h3, .insert h3 {
+    font: 700 34px/.98 var(--display);
+    letter-spacing: -.052em;
+  }
+  .cover { padding: 20px; background: var(--anchor); color: white; }
+  .cover > *, .sheet > * { position: relative; z-index: 1; }
+  .cover h3 { font-size: clamp(24px, 3.45vw, 49px); }
+  .cover .maker { font: 700 15px/1.2 var(--display); letter-spacing: -.045em; margin-bottom: 20px; }
+  .cover .label { position: absolute; font-size: 9px; bottom: 16px; left: 20px; }
+  .cover .scene { width: 100%; height: 52%; position: absolute; z-index: 0; }
+  .a .cover { border-radius: 30px 1px 1px 1px; }
+  .a .cover .scene { left: 7%; top: 37%; width: 92%; }
+  .b .cover { background: var(--counter); color: var(--ink); }
+  .b .cover h3 { font-size: clamp(24px, 3.15vw, 45px); }
+  .b .cover .scene { left: 0; top: 41%; width: 100%; height: 47%; }
+  .c .cover { display: flex; flex-direction: column; }
+  .c .cover h3 { text-transform: uppercase; font-size: clamp(22px, 2.85vw, 42px); line-height: .98; }
+  .c .cover .scene { bottom: 13%; right: 5%; width: 78%; height: 44%; }
+  .c .cover h3, .c .web h3 { letter-spacing: -.07em; }
+  .c .cover .label { color: var(--accent); }
+  .sheet { background: #fffefa; padding: 20px; display: flex; flex-direction: column; }
+  .sheet h3 { font-size: clamp(23px, 2.55vw, 37px); margin: 15px 0 6px; }
+  .sheet p { font-size: 12px; line-height: 1.37; }
+  .sheet .label { font-size: 9px; }
+  .sketch {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    flex: 1;
+    min-height: 75px;
+    margin: 13px 0 12px;
+    color: var(--ink);
+    border: 1px solid currentColor;
+    position: relative;
+  }
+  .sketch svg { width: 58%; max-height: 112px; opacity: .95; }
+  .sketch.has-example { grid-template-columns: 1fr 1fr; padding: 9px; }
+  .sketch.has-example svg { width: 95%; }
+  .sketch.has-example::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    border-left: 1px solid currentColor;
+    opacity: .38;
+  }
+  .a .sketch { border-radius: 35px 0 16px 0; }
+  .b .sketch { border-radius: 36% 36% 0 0 / 14% 14% 0 0; }
+  .b .sketch svg { width: 39%; justify-self: end; align-self: start; margin: 8% 6% 0 0; }
+  .c .sketch { border-width: 2px; }
+  .sheet .child-prompt { font-weight: 700; }
+  .other { display: grid; grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr); gap: 15px; min-width: 0; }
+  .other figure { display: flex; flex-direction: column; }
+  .web, .insert { flex: 1; position: relative; overflow: hidden; }
+  .web { padding: 19px 23px; display: grid; align-content: center; background: var(--soft); }
+  .web > div { width: 50%; }
+  .web .label, .insert .label { font-size: 9px; }
+  .web .maker { font: 700 13px/1.1 var(--display); margin-bottom: 11px; }
+  .web h3 { font-size: clamp(26px, 3.4vw, 52px); }
+  .web p { font-size: 12px; line-height: 1.45; margin: 7px 0 11px; }
+  .web .sample-action { width: max-content; padding: 5px 10px; font-size: 10px; font-weight: 700; background: var(--ink); color: white; }
+  .web .scene { position: absolute; width: 47%; height: 100%; top: 0; right: -1%; }
+  .a .web { border-radius: 30px 0 25px 0; }
+  .a .web .scene { background: var(--anchor); border-radius: 68px 0 0 0; }
+  .a .sample-action { background: var(--anchor); border-radius: 0 0 8px 0; }
+  .b .web { background: var(--soft); }
+  .b .web h3 { line-height: 1.01; }
+  .b .web .scene { width: 45%; right: 0; background: var(--counter); border-radius: 51% 0 0 48%; }
+  .b .sample-action { border-radius: 20px; }
+  .c .web { background: var(--anchor); color: white; }
+  .c .web > div { width: 59%; }
+  .c .web .scene { width: 39%; right: 1%; }
+  .c .sample-action { background: var(--accent); color: var(--ink); }
+  .insert { background: var(--soft); display: grid; grid-template-columns: 1fr 116px; align-items: center; padding: 14px 23px; }
+  .insert h3 { margin: 4px 0 5px; font-size: clamp(21px, 2.45vw, 34px); line-height: 1.1; }
+  .insert p:last-child { font-size: 12px; line-height: 1.4; max-width: 330px; }
+  .insert .motif { width: 86px; height: 64px; justify-self: end; }
+  .a .insert { background: #fff0cd; border-radius: 30px 0 16px 0; }
+  .b .insert { background: var(--accent); }
+  .c .insert { background: var(--counter); }
+
+  .notes {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #c9c1b9;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.05fr;
+    gap: 22px;
+  }
+  .notes h3 { margin-bottom: 5px; }
+  .notes p { font-size: 13px; line-height: 1.4; }
+  .swatches { margin-top: 7px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .swatch { height: 22px; background: var(--sample); border: 1px solid #22194330; }
+  .s-ink { --sample: var(--ink); }
+  .s-anchor { --sample: var(--anchor); }
+  .s-accent { --sample: var(--accent); }
+  .s-counter { --sample: var(--counter); }
+  .s-paper { --sample: var(--paper); }
+
+  @media screen and (max-width: 1180px) {
+    .page { min-height: 0; margin: 0 auto 16px; padding: 30px max(24px, 4vw); }
+    .intro-header { gap: 24px; }
+    .physical { padding: 19px; gap: 14px; }
+    .piece { min-height: 266px; }
+    .board-heading { margin-top: 20px; }
+  }
+  @media screen and (max-width: 850px) {
+    .intro-header, .applications { grid-template-columns: 1fr; }
+    .intro-header { margin: 26px 0; gap: 15px; }
+    .compare { gap: 12px; }
+    .option-art { height: 170px; }
+    .option h2 { font-size: 24px; }
+    .option p { font-size: 13px; }
+    .physical { padding: 24px; }
+    .piece { min-height: 0; aspect-ratio: .85; }
+    .cover h3 { font-size: clamp(35px, 7vw, 54px); }
+    .b .cover h3, .c .cover h3 { font-size: clamp(31px, 6vw, 52px); }
+    .sheet h3 { font-size: clamp(28px, 5vw, 42px); }
+    .other { grid-template-rows: auto auto; }
+    .web { min-height: 215px; }
+    .insert { min-height: 125px; }
+  }
+  @media screen and (max-width: 540px) {
+    .page { padding: 20px 17px 24px; }
+    .mast, .footer { font-size: 9px; }
+    .intro h1 { font-size: 59px; }
+    .intro-header p { font-size: 15px; }
+    .compare, .recommendation, .notes { grid-template-columns: 1fr; }
+    .compare { gap: 26px; }
+    .option-art { height: 182px; }
+    .option h2 { margin-top: 10px; font-size: 26px; }
+    .option .label { margin-top: 8px; }
+    .recommendation { gap: 6px; margin-top: 22px; }
+    .board h2 { font-size: clamp(42px, 11vw, 55px); }
+    .physical { padding: 12px; gap: 11px; }
+    .piece { min-height: 200px; }
+    .cover, .sheet { padding: 11px; }
+    .cover .maker { margin-bottom: 13px; font-size: 12px; }
+    .cover h3, .b .cover h3, .c .cover h3 { font-size: clamp(22px, 6.3vw, 35px); }
+    .cover .label { left: 11px; bottom: 10px; font-size: 7px; }
+    .a .cover .scene { top: 43%; height: 45%; }
+    .b .cover .scene { top: 39%; height: 48%; }
+    .c .cover .scene { bottom: 12%; }
+    .sheet h3 { font-size: clamp(19px, 5vw, 27px); margin-top: 7px; }
+    .sheet p { font-size: 10px; }
+    .sketch { min-height: 51px; margin: 6px 0; }
+    .web, .insert { padding: 15px; }
+    .web h3 { font-size: clamp(25px, 7.9vw, 32px); }
+    .insert { grid-template-columns: 1fr 66px; gap: 6px; }
+    .insert .motif { width: 64px; }
+    .notes { gap: 12px; }
+    .swatches { max-width: 300px; }
+  }
+
+  @page { size: 14in 9in; margin: 0; }
+  @media print {
+    html, body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 1344px; height: 864px; min-height: 0; margin: 0; padding-block: 38px 28px; break-after: page; break-inside: avoid; }
+    .page:last-child { break-after: auto; }
+    .intro-header { margin-block: 34px 30px; }
+    .intro .footer { padding-top: 17px; }
+    .applications { flex: 0 0 435px; grid-template-rows: minmax(0, 1fr); }
+    .physical, .other { min-height: 0; }
+    .physical { align-items: center; }
+    .web { padding-block: 13px; }
+  }
+</style>
+</head>
+<body>
+<svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="window-leaf" viewBox="0 0 320 220">
+      <path fill="var(--counter)" d="M40 172V85a42 42 0 0 1 42-42h191v90a39 39 0 0 1-39 39Z"/>
+      <path fill="var(--paper)" d="M43 161V81a48 48 0 0 1 48-48h177v83a45 45 0 0 1-45 45Z"/>
+      <path fill="var(--ink)" d="M60 149V83a36 36 0 0 1 36-36h156v64a37 37 0 0 1-37 37Z"/>
+      <path fill="var(--accent)" d="M82 133c11-39 66-67 145-78-6 37-49 82-100 91-19 4-35 1-45-13Z"/>
+      <path fill="var(--counter)" d="M82 133c38-24 78-48 145-78-6 37-49 82-100 91-19 4-35 1-45-13Z"/>
+      <path fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" d="M78 145c38-27 80-48 130-78m-87 48 2-20m29 1 5-20m14 11 24 1m-52 15 24 3m-49 13 21 3"/>
+      <path fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" d="m238 20 3 10m8-14 1 11m13-7-5 10"/>
+      <path fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" d="M39 181h58m142 2h22"/>
+    </symbol>
+    <symbol id="shared-leaf" viewBox="0 0 320 220">
+      <circle cx="159" cy="111" r="81" fill="var(--accent)"/>
+      <path fill="var(--anchor)" d="M0 159c23-13 40-21 67-20 25 2 42-3 59-13l28-17c9-4 14 4 7 10l-23 17c-2 2 0 5 3 4l45-15c9-3 13 5 5 9l-27 14 18-6c10-3 13 5 5 10l-23 12 12-3c9-2 11 6 2 10l-38 16c-27 13-46 9-69 7-21-2-42 9-71 26Z"/>
+      <path fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" d="M55 159c27-5 43 6 64 0m17-19c5 6 7 10 8 15"/>
+      <path fill="var(--paper)" d="M320 35c-17 6-39 16-55 15-14-1-24-5-35-4l-34 5c-9 2-9 10-2 12l20 2-30 17c-6 5-1 11 5 8l28-12-23 15c-5 5 0 11 6 8l25-13-13 11c-5 4 0 10 5 8l28-13c13-4 22-10 30-21l45-8Z"/>
+      <path fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" d="M265 58c-14 1-30-1-42 2m-7 5 8-3"/>
+      <path fill="var(--ink)" d="M161 117c-20-18-22-38-14-59 19 2 39 13 49 30-7 13-20 24-35 29Z"/>
+      <path fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" d="M160 109c3-12-2-28-8-39m12 24 8-7"/>
+      <path fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" d="m102 76 12 7m-3-17 8 10m95 53 10 4m-17 6 9 8"/>
+    </symbol>
+    <symbol id="piece-leaf" viewBox="0 0 320 220">
+      <path fill="none" stroke="var(--paper)" stroke-opacity=".44" stroke-width="1" d="M53 26v168m54-168v168m53-168v168m53-168v168m54-168v168M53 38h214M53 86h214M53 134h214M53 182h214"/>
+      <path fill="var(--accent)" d="M105 130a52 52 0 0 1 52-52v52Z"/>
+      <path fill="var(--counter)" d="M163 130V81h48a48 48 0 0 1-48 49Z"/>
+      <path fill="var(--paper)" d="M105 136h52a52 52 0 0 1-52 47Z"/>
+      <path fill="var(--accent)" d="M163 74V27h48a47 47 0 0 1-48 47Z"/>
+      <circle cx="232" cy="62" r="14" fill="var(--paper)"/>
+      <rect x="70" y="156" width="21" height="21" rx="2" fill="var(--counter)"/>
+      <path fill="none" stroke="var(--paper)" stroke-width="2" d="M232 53v18m-9-9h18"/>
+    </symbol>
+    <symbol id="outline-leaf" viewBox="0 0 146 100">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22 79C13 59 38 20 123 13c-7 44-52 77-101 66Zm-7 11 85-64M42 70l3-25m15 12 5-24m13 11 35-4m-55 20 22 3"/>
+    </symbol>
+    <symbol id="window-mark" viewBox="0 0 94 70">
+      <path fill="var(--anchor)" d="M9 57V29A17 17 0 0 1 26 12h57v23a22 22 0 0 1-22 22Z"/>
+      <path fill="var(--accent)" d="M24 48c7-13 21-20 43-25-4 13-21 25-33 27-4 1-7 0-10-2Z"/>
+      <path fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" d="M23 50c12-8 23-14 36-20"/>
+    </symbol>
+    <symbol id="shared-mark" viewBox="0 0 94 70">
+      <path fill="var(--anchor)" d="M12 44C12 25 33 16 46 30l17 16c-23 21-51 15-51-2Z"/>
+      <path fill="var(--ink)" d="M82 25c0 19-20 27-34 14L31 23c23-21 51-15 51 2Z"/>
+      <path fill="var(--accent)" d="M39 36c6-7 12-9 20-9-3 9-8 14-17 17Z"/>
+    </symbol>
+    <symbol id="piece-mark" viewBox="0 0 94 70">
+      <path fill="var(--anchor)" d="M13 44a22 22 0 0 1 22-22v22ZM39 44V22h22a22 22 0 0 1-22 22Z"/>
+      <path fill="var(--ink)" d="M39 18V0h22a22 22 0 0 1-22 18ZM13 48h22a22 22 0 0 1-22 20Z"/>
+      <circle cx="72" cy="21" r="8" fill="var(--paper)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <section class="page intro" aria-labelledby="title">
+    <header class="mast"><span>Littlewyse / Brand discovery</span><span class="status">Milestone 2.1 · Founder review</span></header>
+    <div class="intro-header">
+      <h1 id="title">Three ways to<br>nurture wonder.</h1>
+      <p>One everyday subject, a leaf, gives each direction the same test. Can it invite a child to look closer and give a caregiver a simple way to join in?</p>
+    </div>
+    <div class="compare">
+      <article class="option a">
+        <figure class="option-art"><svg role="img" aria-label="A golden leaf appears through an asymmetrical violet window" viewBox="18 4 284 195"><use href="#window-leaf"/></svg></figure>
+        <h2>Small Wonders</h2>
+        <p>Look closely. An illustrated window turns familiar things into small discoveries.</p>
+        <p class="label">A / Observation</p>
+      </article>
+      <article class="option b">
+        <figure class="option-art"><svg role="img" aria-label="Two differently sized hands share a leaf against a yellow circle" viewBox="0 9 320 185"><use href="#shared-leaf"/></svg></figure>
+        <h2>Side by Side</h2>
+        <p>Notice together. Shared gestures make the relationship between child and caregiver visible.</p>
+        <p class="label">B / Connection</p>
+      </article>
+      <article class="option c">
+        <figure class="option-art"><svg role="img" aria-label="Lime, mint and white geometric pieces assemble into a leaf" viewBox="19 5 282 195"><use href="#piece-leaf"/></svg></figure>
+        <h2>Play in Pieces</h2>
+        <p>See what fits. A modular system makes play feel hands-on and open-ended.</p>
+        <p class="label">C / Making</p>
+      </article>
+    </div>
+    <aside class="recommendation">
+      <h2>Recommendation · Small Wonders</h2>
+      <p>The window can carry a vivid cover, become a working area on an activity page, and recede on caregiver materials. Test it on a non-nature subject before refining the identity.</p>
+    </aside>
+    <footer class="footer"><span>Proposed · Internal exploration</span><span>01 / 04</span></footer>
+  </section>
+
+  <section class="page board a" aria-labelledby="direction-a">
+    <header class="mast"><span>Littlewyse / Creative directions</span><span class="status">A / Observation</span></header>
+    <div class="board-heading">
+      <p class="label">Direction A</p>
+      <h2 id="direction-a">Small Wonders</h2>
+      <p>Use an opening or crop to make a familiar detail worth another look.</p>
+    </div>
+    <div class="applications">
+      <div class="physical">
+        <figure>
+          <div class="piece cover">
+            <p class="maker">Littlewyse</p>
+            <h3>What’s in<br>a leaf?</h3>
+            <p class="label">A look-and-draw activity</p>
+            <svg class="scene" role="img" aria-label="Folded golden leaf within a cutout window" viewBox="15 8 280 190"><use href="#window-leaf"/></svg>
+          </div>
+          <figcaption>Activity book cover</figcaption>
+        </figure>
+        <figure>
+          <div class="piece sheet">
+            <p class="label">Look closely</p>
+            <h3>Follow a line.</h3>
+            <p>Look at a leaf. Draw one line you see.</p>
+            <div class="sketch has-example"><svg role="img" aria-label="An outlined leaf with an empty space beside it" viewBox="0 0 146 100"><use href="#outline-leaf"/></svg></div>
+            <p class="child-prompt">Point to the line you drew.</p>
+          </div>
+          <figcaption>Child activity page</figcaption>
+        </figure>
+      </div>
+      <div class="other">
+        <figure>
+          <div class="web">
+            <div>
+              <p class="maker">Littlewyse</p>
+              <h3>Nurture<br>the wonder.</h3>
+              <p>Play begins with the little things you notice together.</p>
+              <span class="sample-action">See a play idea</span>
+            </div>
+            <svg class="scene" role="img" aria-label="A close-up leaf framed by an asymmetrical violet opening" viewBox="25 13 270 186"><use href="#window-leaf"/></svg>
+          </div>
+          <figcaption>Website hero study</figcaption>
+        </figure>
+        <figure>
+          <div class="insert">
+            <div><p class="label">For caregivers</p><h3>Look together.</h3><p>Let your child pick a leaf. Ask, “Where does this line go?” Give them time to point or draw.</p></div>
+            <svg class="motif" role="img" aria-label="Small mark study with a leaf inside a window" viewBox="0 0 94 70"><use href="#window-mark"/></svg>
+          </div>
+          <figcaption>Caregiver insert</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3 class="label">Shape and illustration</h3><p>Two unlike corners, one purposeful crop. Flat silhouettes with a few interior details.</p></div>
+      <div><h3 class="label">Typography study</h3><p>Rubik display with Noto Sans reading text. Friendly proportions with restrained, sentence-case hierarchy.</p></div>
+      <div><h3 class="label">Color study</h3><p>Ink, violet, mango, coral, warm paper.</p><div class="swatches" aria-hidden="true"><i class="swatch s-ink"></i><i class="swatch s-anchor"></i><i class="swatch s-accent"></i><i class="swatch s-counter"></i><i class="swatch s-paper"></i></div></div>
+    </div>
+    <footer class="footer"><span>Proposed · Internal exploration</span><span>02 / 04</span></footer>
+  </section>
+
+  <section class="page board b" aria-labelledby="direction-b">
+    <header class="mast"><span>Littlewyse / Creative directions</span><span class="status">B / Connection</span></header>
+    <div class="board-heading">
+      <p class="label">Direction B</p>
+      <h2 id="direction-b">Side by Side</h2>
+      <p>Give the child and caregiver a visible part in the same small moment.</p>
+    </div>
+    <div class="applications">
+      <div class="physical">
+        <figure>
+          <div class="piece cover">
+            <p class="maker">Littlewyse</p>
+            <h3>What’s in<br>a leaf?</h3>
+            <p class="label">A look-and-draw activity</p>
+            <svg class="scene" role="img" aria-label="A larger and smaller hand reach toward a leaf" viewBox="0 0 320 220"><use href="#shared-leaf"/></svg>
+          </div>
+          <figcaption>Activity book cover</figcaption>
+        </figure>
+        <figure>
+          <div class="piece sheet">
+            <p class="label">Look together</p>
+            <h3>Follow a line.</h3>
+            <p>Look at a leaf. Draw one line you see.</p>
+            <div class="sketch"><svg role="img" aria-label="An outlined leaf in a shared drawing space" viewBox="0 0 146 100"><use href="#outline-leaf"/></svg></div>
+            <p class="child-prompt">Show someone what you drew.</p>
+          </div>
+          <figcaption>Child activity page</figcaption>
+        </figure>
+      </div>
+      <div class="other">
+        <figure>
+          <div class="web">
+            <div>
+              <p class="maker">Littlewyse</p>
+              <h3>Nurture<br>the wonder.</h3>
+              <p>Play begins with the little things you notice together.</p>
+              <span class="sample-action">See a play idea</span>
+            </div>
+            <svg class="scene" role="img" aria-label="Two hands share a leaf over a yellow circle" viewBox="35 21 250 176"><use href="#shared-leaf"/></svg>
+          </div>
+          <figcaption>Website hero study</figcaption>
+        </figure>
+        <figure>
+          <div class="insert">
+            <div><p class="label">For caregivers</p><h3>Look together.</h3><p>Pick a leaf together. Ask, “Where does this line go?” Take turns showing each other what you see.</p></div>
+            <svg class="motif" role="img" aria-label="Small mark study of two overlapping forms and a shared opening" viewBox="0 0 94 70"><use href="#shared-mark"/></svg>
+          </div>
+          <figcaption>Caregiver insert</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3 class="label">Shape and illustration</h3><p>Paired curves and overlapping forms. Close, gesture-led scenes with broad, cut-paper edges.</p></div>
+      <div><h3 class="label">Typography study</h3><p>Noto Serif display with Noto Sans reading text. An editorial voice with open margins and clear instructions.</p></div>
+      <div><h3 class="label">Color study</h3><p>Plum, tomato, gold, guava pink, cream.</p><div class="swatches" aria-hidden="true"><i class="swatch s-ink"></i><i class="swatch s-anchor"></i><i class="swatch s-accent"></i><i class="swatch s-counter"></i><i class="swatch s-paper"></i></div></div>
+    </div>
+    <footer class="footer"><span>Proposed · Internal exploration</span><span>03 / 04</span></footer>
+  </section>
+
+  <section class="page board c" aria-labelledby="direction-c">
+    <header class="mast"><span>Littlewyse / Creative directions</span><span class="status">C / Making</span></header>
+    <div class="board-heading">
+      <p class="label">Direction C</p>
+      <h2 id="direction-c">Play in Pieces</h2>
+      <p>Compose familiar objects from simple parts that invite children to make their own.</p>
+    </div>
+    <div class="applications">
+      <div class="physical">
+        <figure>
+          <div class="piece cover">
+            <p class="maker">Littlewyse</p>
+            <h3>What’s in<br>a leaf?</h3>
+            <p class="label">A look-and-draw activity</p>
+            <svg class="scene" role="img" aria-label="A leaf assembled from quarter-circle pieces" viewBox="42 9 232 188"><use href="#piece-leaf"/></svg>
+          </div>
+          <figcaption>Activity book cover</figcaption>
+        </figure>
+        <figure>
+          <div class="piece sheet">
+            <p class="label">Look and make</p>
+            <h3>Follow a line.</h3>
+            <p>Look at a leaf. Draw one line you see.</p>
+            <div class="sketch has-example"><svg role="img" aria-label="A leaf example next to a blank panel" viewBox="0 0 146 100"><use href="#outline-leaf"/></svg></div>
+            <p class="child-prompt">Add another line you found.</p>
+          </div>
+          <figcaption>Child activity page</figcaption>
+        </figure>
+      </div>
+      <div class="other">
+        <figure>
+          <div class="web">
+            <div>
+              <p class="maker">Littlewyse</p>
+              <h3>Nurture<br>the wonder.</h3>
+              <p>Play begins with the little things you notice together.</p>
+              <span class="sample-action">See a play idea</span>
+            </div>
+            <svg class="scene" role="img" aria-label="A different crop of the geometric leaf set against a grid" viewBox="42 9 232 188"><use href="#piece-leaf"/></svg>
+          </div>
+          <figcaption>Website hero study</figcaption>
+        </figure>
+        <figure>
+          <div class="insert">
+            <div><p class="label">For caregivers</p><h3>Look together.</h3><p>Pick a leaf. Ask, “Where does this line go?” Then try drawing the line two different ways.</p></div>
+            <svg class="motif" role="img" aria-label="Small mark study built from four geometric pieces" viewBox="0 0 94 70"><use href="#piece-mark"/></svg>
+          </div>
+          <figcaption>Caregiver insert</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="notes">
+      <div><h3 class="label">Shape and illustration</h3><p>Squares, quarter circles and measured gaps. Use the grid to organize a task or build an object.</p></div>
+      <div><h3 class="label">Typography study</h3><p>Noto Sans in contrasting scales. Compact uppercase on covers, with mixed case for reading and instructions.</p></div>
+      <div><h3 class="label">Color study</h3><p>Marine ink, blue, lime, mint, pale paper.</p><div class="swatches" aria-hidden="true"><i class="swatch s-ink"></i><i class="swatch s-anchor"></i><i class="swatch s-accent"></i><i class="swatch s-counter"></i><i class="swatch s-paper"></i></div></div>
+    </div>
+    <footer class="footer"><span>Proposed · Internal exploration</span><span>04 / 04</span></footer>
+  </section>
+</main>
+</body>
+</html>

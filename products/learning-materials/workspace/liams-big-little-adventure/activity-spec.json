@@ -1,0 +1,133 @@
+{
+  "pages": {
+    "4": {
+      "title": "Pack for the adventure",
+      "prompts": [
+        "What should Liam bring? Point to something you’d pack."
+      ]
+    },
+    "5": {
+      "title": "Into the backpack",
+      "prompts": [
+        "Draw something else you’d bring."
+      ]
+    },
+    "8": {
+      "title": "The world outside",
+      "prompts": [
+        "Look out with Liam. Can you find them all?"
+      ]
+    },
+    "9": {
+      "title": "Look a little closer",
+      "prompts": [
+        "Point to what you find. Count it together."
+      ]
+    },
+    "12": {
+      "title": "Liam’s zoo adventure map",
+      "prompts": [
+        "Start at the entrance. Which animals will you visit first?"
+      ]
+    },
+    "13": {
+      "title": "Find the lion",
+      "prompts": [
+        "Follow the paths with your finger. Can you reach the lion another way?"
+      ]
+    },
+    "16": {
+      "title": "Nature’s wonderful patterns",
+      "prompts": [
+        "Draw a line from each animal to its pattern."
+      ]
+    },
+    "17": {
+      "title": "Invent a pattern",
+      "prompts": [
+        "Give this make-believe animal a pattern of its own."
+      ]
+    },
+    "24": {
+      "title": "The sleepy lion",
+      "prompts": [
+        "Draw a big mane. Try any of these lines, or make up your own."
+      ]
+    },
+    "25": {
+      "title": "A cozy place to nap",
+      "prompts": [
+        "Draw a place where the sleepy lion could rest."
+      ]
+    },
+    "28": {
+      "title": "When I was little",
+      "prompts": [
+        "Grown-ups, draw an adventure you remember."
+      ]
+    },
+    "29": {
+      "title": "My little adventure",
+      "prompts": [
+        "Draw your favorite discovery. Then share your drawings with each other."
+      ]
+    }
+  },
+  "pictureSearch": {
+    "folios": [
+      8,
+      9
+    ],
+    "counts": {
+      "cow": 1,
+      "house": 2,
+      "bird": 3,
+      "flower": 4
+    }
+  },
+  "zooMap": {
+    "folios": [
+      12,
+      13
+    ],
+    "pageLabels": {
+      "12": [
+        "Entrance",
+        "Monkeys",
+        "Giraffes",
+        "Rest"
+      ],
+      "13": [
+        "Bird sanctuary",
+        "Zebras",
+        "Lion",
+        "Rest"
+      ]
+    }
+  },
+  "patternMatch": {
+    "folio": 16,
+    "animalsTopToBottom": [
+      "zebra",
+      "giraffe",
+      "bird"
+    ],
+    "swatchesTopToBottom": [
+      "giraffe",
+      "bird",
+      "zebra"
+    ]
+  },
+  "keepsake": {
+    "folios": [
+      28,
+      29
+    ],
+    "heading": "Our little memories",
+    "fields": [
+      "Name",
+      "Date",
+      "A little note"
+    ]
+  }
+}

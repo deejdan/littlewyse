@@ -1,0 +1,30 @@
+{
+  "$description": "Littlewyse Curious & Joyful palette approved in LW-0004, with neutral and semantic usage defaults from the brand guide.",
+  "brand": {
+    "$type": "color",
+    "wonder-blue": { "$value": "#2657C7", "$description": "Wonder Blue. Primary brand color and action anchor." },
+    "sunshine": { "$value": "#FFCB47", "$description": "Sunshine. Feature fields and moments of discovery." },
+    "papaya": { "$value": "#FF785E", "$description": "Papaya. Warm, focused accents and active illustrations." },
+    "fresh-mint": { "$value": "#55C5A1", "$description": "Fresh Mint. Supporting fields, nature, and calm secondary accents." },
+    "vanilla": { "$value": "#FFF8E9", "$description": "Vanilla. Warm brand canvas and light illustration fill." }
+  },
+  "neutral": {
+    "$type": "color",
+    "ink": { "$value": "#172A4D", "$description": "Supporting dark reading neutral for accessibility." },
+    "white": { "$value": "#FFFFFF", "$description": "Supporting working surface and inverse text neutral." }
+  },
+  "color": {
+    "$type": "color",
+    "canvas": { "$value": "{brand.vanilla}" },
+    "surface": { "$value": "{neutral.white}" },
+    "text": { "$value": "{neutral.ink}" },
+    "heading": { "$value": "{brand.wonder-blue}" },
+    "action": { "$value": "{brand.wonder-blue}" },
+    "on-action": { "$value": "{neutral.white}" },
+    "focus": { "$value": "{brand.wonder-blue}" },
+    "focus-inverse": { "$value": "{neutral.white}" },
+    "highlight": { "$value": "{brand.sunshine}" },
+    "warm-accent": { "$value": "{brand.papaya}" },
+    "support": { "$value": "{brand.fresh-mint}" }
+  }
+}

@@ -1,0 +1,22 @@
+# System and tool clutter
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Heavy product binaries: generated art, bundled fonts, and proofs.
+# Keep them in the product workspace on disk. A fresh clone needs them
+# copied back before the Liam or Theo builds can run.
+products/**/*.png
+products/**/*.jpg
+products/**/*.jpeg
+products/**/*.webp
+products/**/*.pdf
+products/**/*.ttf
+products/**/*.otf
+
+# Separate git repository with its own history
+brand/explorations/creative-website/

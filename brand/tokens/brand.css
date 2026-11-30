@@ -1,0 +1,21 @@
+/* Generated from brand.tokens.json by build-css.py. */
+:root {
+  --lw-brand-wonder-blue: #2657C7;
+  --lw-brand-sunshine: #FFCB47;
+  --lw-brand-papaya: #FF785E;
+  --lw-brand-fresh-mint: #55C5A1;
+  --lw-brand-vanilla: #FFF8E9;
+  --lw-neutral-ink: #172A4D;
+  --lw-neutral-white: #FFFFFF;
+  --lw-color-canvas: var(--lw-brand-vanilla);
+  --lw-color-surface: var(--lw-neutral-white);
+  --lw-color-text: var(--lw-neutral-ink);
+  --lw-color-heading: var(--lw-brand-wonder-blue);
+  --lw-color-action: var(--lw-brand-wonder-blue);
+  --lw-color-on-action: var(--lw-neutral-white);
+  --lw-color-focus: var(--lw-brand-wonder-blue);
+  --lw-color-focus-inverse: var(--lw-neutral-white);
+  --lw-color-highlight: var(--lw-brand-sunshine);
+  --lw-color-warm-accent: var(--lw-brand-papaya);
+  --lw-color-support: var(--lw-brand-fresh-mint);
+}
